@@ -5,6 +5,6 @@ Thumbs.db
 # arquivos tempor√°rios do Excel aberto
 ~$*.xlsx
 
-# exportaÁıes da tela n„o v„o para o Git
+# exporta√ß√µes da tela n√£o v√£o para o Git
 *.pdf
 /Match_Capas_*.xlsx

@@ -1,211 +1,208 @@
 <!DOCTYPE html>
 <!-- Gerado por ferramentas/gerar_dados.py a partir do index.html — não editar à mão. -->
 <html lang="pt-BR">
-
 <head>
-    <meta charset="utf-8">
+<meta charset="utf-8">
 <base href="../">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Lista · Match de capas 2027 x 2026</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%231f4fd8%22/%3E%3C/svg%3E">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="css/estilo.css" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista · Match de capas 2027 x 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%231f4fd8%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="css/estilo.css" rel="stylesheet">
 
 </head>
-
 <body>
 
-    <header class="top">
-        <div class="container-xxl py-2">
-            <div class="d-flex flex-wrap align-items-center gap-3">
-                <div class="brand me-auto"><i class="bi bi-journals text-primary"></i> Match de capas <span class="yr yr27">2027</span> <i class="bi bi-arrow-left-right small text-secondary"></i> <span class="yr yr26">2026</span></div>
-                <div class="stat"><b class="text-success" id="kOk">0</b><span>aprovados</span></div>
-                <div class="stat"><b class="text-danger" id="kNo">0</b><span>reprovados</span></div>
-                <div class="stat"><b style="color:var(--violet)" id="kRv">0</b><span>em revisão</span></div>
-                <div class="stat"><b id="kPend">0</b><span>pendentes</span></div>
-                <div class="dropdown">
-                    <button class="btn btn-outline-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown"><i class="bi bi-list"></i> Ações</button>
-                    <ul class="dropdown-menu dropdown-menu-end">
-                        <li><button class="dropdown-item" data-bs-toggle="modal" data-bs-target="#mBulk"><i class="bi bi-check2-all text-success"></i> Aprovar em lote…</button></li>
-                        <li>
-                            <hr class="dropdown-divider">
-                        </li>
-                        <li><button class="dropdown-item text-danger" data-bs-toggle="modal" data-bs-target="#mReset"><i class="bi bi-arrow-counterclockwise"></i> Voltar ao progresso do Excel</button></li>
-                    </ul>
-                </div>
-                <div class="btn-group">
-                    <button class="btn btn-success btn-sm fw-semibold" id="btnExport"><i class="bi bi-file-earmark-excel"></i> Exportar Excel</button>
-                    <button class="btn btn-success btn-sm dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-label="Mais formatos"></button>
-                    <ul class="dropdown-menu dropdown-menu-end">
-                        <li><button class="dropdown-item" id="ddExcel"><i class="bi bi-file-earmark-excel text-success"></i> Excel (.xlsx)</button></li>
-                        <li><button class="dropdown-item" data-bs-toggle="modal" data-bs-target="#mPdf"><i class="bi bi-file-earmark-pdf text-danger"></i> PDF com imagens</button></li>
-                    </ul>
-                </div>
-                <button class="btn btn-outline-danger btn-sm fw-semibold" data-bs-toggle="modal" data-bs-target="#mPdf"><i class="bi bi-file-earmark-pdf"></i> Exportar PDF</button>
-            </div>
-            <div class="d-flex align-items-center gap-2 mt-2">
-                <div class="prog flex-grow-1" title="Progresso">
-                    <div id="pOk" style="background:var(--green)"></div>
-                    <div id="pNo" style="background:var(--red)"></div>
-                    <div id="pRv" style="background:var(--violet)"></div>
-                </div>
-                <div class="small fw-bold text-nowrap" id="pPct">0%</div>
-            </div>
-        </div>
-        <div class="filters">
-            <div class="container-xxl pt-2 d-flex flex-wrap align-items-center gap-2">
-                <div class="btn-group tabs-res" role="group" id="fRes">
-                    <input type="radio" class="btn-check" name="res" id="r0" value="" checked><label class="btn btn-outline-dark" for="r0">Todos<span class="n" data-r="all"></span></label>
-                    <input type="radio" class="btn-check" name="res" id="r1" value="com"><label class="btn btn-outline-success" for="r1"><i class="bi bi-link-45deg"></i> Com match<span class="n" data-r="com"></span></label>
-                    <input type="radio" class="btn-check" name="res" id="r2" value="sem"><label class="btn btn-outline-danger" for="r2"><i class="bi bi-slash-circle"></i> Sem match<span class="n" data-r="sem"></span></label>
-                </div>
-                <input type="checkbox" class="btn-check" id="fNew"><label class="btn btn-outline-secondary btn-sm fw-semibold" for="fNew" style="border-radius:99px"><i class="bi bi-stars"></i> Só os novos<span class="n ms-1" data-r="nv"></span></label>
-                <nav class="btn-group view-sw ms-auto" aria-label="Modo de visualização">
-                    <a class="btn btn-outline-primary btn-sm" id="lnkFoco" href="index.html"><i class="bi bi-window"></i> Foco</a>
-                    <a class="btn btn-outline-primary btn-sm" id="lnkLista" href="lista/index.html"><i class="bi bi-list-ul"></i> Lista</a>
-                </nav>
-            </div>
-            <div class="container-xxl py-2 d-flex flex-wrap align-items-center gap-2">
-                <div class="chips btn-group flex-wrap" role="group" id="fStatus">
-                    <input type="radio" class="btn-check" name="st" id="s0" value="all"><label class="btn btn-outline-secondary" for="s0">Todos<span class="n" data-n="all"></span></label>
-                    <input type="radio" class="btn-check" name="st" id="s1" value="pend" checked><label class="btn btn-outline-secondary" for="s1">Pendentes<span class="n" data-n="pend"></span></label>
-                    <input type="radio" class="btn-check" name="st" id="s2" value="ok"><label class="btn btn-outline-success" for="s2">Aprovados<span class="n" data-n="ok"></span></label>
-                    <input type="radio" class="btn-check" name="st" id="s3" value="no"><label class="btn btn-outline-danger" for="s3">Reprovados<span class="n" data-n="no"></span></label>
-                    <input type="radio" class="btn-check" name="st" id="s4" value="rv"><label class="btn btn-outline-secondary" for="s4" style="--bs-btn-color:#7c3aed;--bs-btn-border-color:#c4b5fd;--bs-btn-active-bg:#7c3aed;--bs-btn-active-border-color:#7c3aed">Em revisão<span class="n" data-n="rv"></span></label>
-                </div>
-                <select class="form-select form-select-sm w-auto" id="fGroup"><option value="">Todos os grupos</option></select>
-                <select class="form-select form-select-sm w-auto" id="fTheme"><option value="">Todos os temas</option></select>
-                <select class="form-select form-select-sm w-auto" id="fConf">
-        <option value="">Qualquer confiança</option><option value="alta">Confiança alta (≥85%)</option><option value="media">Confiança média (65–84%)</option><option value="baixa">Confiança baixa (&lt;65%)</option><option value="sempar">Sem par em 2026</option>
-      </select>
-                <div class="input-group input-group-sm" style="max-width:280px">
-                    <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
-                    <input class="form-control" id="fQ" placeholder="Buscar ID ou descrição 2027">
-                </div>
-                <button class="btn btn-link btn-sm text-secondary" id="fClear">Limpar filtros</button>
-            </div>
-        </div>
-    </header>
+<header class="topo">
+  <!-- barra principal: marca, modo de visualização, resumo e ações -->
+  <nav class="navbar bg-white py-2">
+    <div class="container-xxl gap-2 gap-lg-3 flex-wrap">
+      <a class="navbar-brand d-flex align-items-center gap-2 me-0" href="#" onclick="return false">
+        <span class="logo"><i class="bi bi-journals"></i></span>
+        <span class="lh-1"><span class="d-block fw-bold">Match de capas</span><small class="text-body-secondary fw-semibold">2027 <i class="bi bi-arrow-left-right"></i> 2026</small></span>
+      </a>
 
-    <main class="container-xxl py-4">
-        <div id="viewFocus">
-            <div id="focus"></div>
+      <ul class="nav nav-pills modo" aria-label="Modo de visualização">
+        <li class="nav-item"><a class="nav-link" id="lnkFoco" href="index.html"><i class="bi bi-window"></i><span class="d-none d-sm-inline"> Foco</span></a></li>
+        <li class="nav-item"><a class="nav-link" id="lnkLista" href="lista/index.html"><i class="bi bi-list-ul"></i><span class="d-none d-sm-inline"> Lista</span></a></li>
+      </ul>
 
-            <div class="d-flex align-items-center mt-5 mb-3">
-                <div class="sec-title me-auto">Fila <span class="text-secondary fw-semibold" id="qInfo"></span></div>
-                <nav id="pager"></nav>
-            </div>
-            <div class="queue" id="queue"></div>
-        </div>
-        <div id="viewList" class="d-none">
-            <div class="d-flex align-items-center mb-2">
-                <div class="sec-title me-auto">Lista <span class="text-secondary fw-semibold" id="lInfo"></span></div>
-                <div class="small text-secondary"><i class="bi bi-check-lg"></i> aprovar · <i class="bi bi-x-lg"></i> reprovar · <i class="bi bi-flag"></i> revisar · <i class="bi bi-box-arrow-up-right"></i> abrir para trocar</div>
-            </div>
-            <div class="lhead">
-                <div>2027</div>
-                <div></div>
-                <div></div>
-                <div>2026</div>
-                <div></div>
-                <div>Aderência</div>
-                <div class="text-end">Ações</div>
-            </div>
-            <div id="lrows"></div>
-            <div id="lsentinel" class="text-center text-secondary small py-4"></div>
-        </div>
-    </main>
+      <div class="resumo ms-lg-auto" aria-label="Resumo">
+        <button class="kpi" data-ir="ok" title="Ver aprovados"><span class="ponto bg-success"></span><b id="kOk">0</b><span>aprovados</span></button>
+        <button class="kpi" data-ir="no" title="Ver reprovados"><span class="ponto bg-danger"></span><b id="kNo">0</b><span>reprovados</span></button>
+        <button class="kpi" data-ir="rv" title="Ver em revisão"><span class="ponto" style="background:var(--violet)"></span><b id="kRv">0</b><span>em revisão</span></button>
+        <button class="kpi" data-ir="pend" title="Ver pendentes"><span class="ponto bg-secondary-subtle border"></span><b id="kPend">0</b><span>pendentes</span></button>
+      </div>
 
-    <!-- modais -->
-    <div class="modal fade" id="mBulk" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-0 rounded-4">
-                <div class="modal-header border-0">
-                    <h5 class="modal-title fw-bold">Aprovar em lote</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
-                <div class="modal-body pt-0">
-                    <p class="mb-2">Aprova a sugestão dos itens <b>pendentes da lista filtrada</b> com aderência maior ou igual a:</p>
-                    <div class="d-flex align-items-center gap-3"><input type="range" class="form-range" min="50" max="100" step="5" value="90" id="bulkMin"><span class="conf c-alta fs-6" id="bulkVal">90%</span></div>
-                    <p class="small text-secondary mt-2 mb-0"><b id="bulkCount">0</b> itens serão aprovados. Dá para desfazer um a um depois.</p>
-                </div>
-                <div class="modal-footer border-0"><button class="btn btn-light" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-success fw-semibold" id="bulkGo">Aprovar</button></div>
-            </div>
+      <div class="d-flex gap-2 ms-auto ms-lg-0">
+        <div class="dropdown">
+          <button class="btn btn-light border btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-sliders2"></i><span class="d-none d-md-inline"> Ações</span></button>
+          <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+            <li><button class="dropdown-item" data-bs-toggle="modal" data-bs-target="#mBulk"><i class="bi bi-check2-all text-success me-2"></i>Aprovar em lote…</button></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><button class="dropdown-item text-danger" data-bs-toggle="modal" data-bs-target="#mReset"><i class="bi bi-arrow-counterclockwise me-2"></i>Voltar ao progresso do Excel</button></li>
+          </ul>
         </div>
+        <div class="btn-group" role="group" aria-label="Exportar">
+          <button class="btn btn-success btn-sm fw-semibold" id="btnExport"><i class="bi bi-file-earmark-excel"></i> Excel</button>
+          <button class="btn btn-outline-success btn-sm fw-semibold" data-bs-toggle="modal" data-bs-target="#mPdf"><i class="bi bi-file-earmark-pdf"></i> PDF</button>
+        </div>
+      </div>
     </div>
+  </nav>
 
-    <div class="modal fade" id="mPdf" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-0 rounded-4">
-                <div class="modal-header border-0">
-                    <h5 class="modal-title fw-bold"><i class="bi bi-file-earmark-pdf text-danger"></i> Exportar PDF com imagens</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
-                <div class="modal-body pt-0">
-                    <label class="form-label fw-semibold small mb-1">Itens</label>
-                    <select class="form-select mb-3" id="pdfWhich">
+  <!-- progresso: aprovados / reprovados / em revisão -->
+  <div class="container-xxl d-flex align-items-center gap-2 pb-2">
+    <div class="progress-stacked flex-grow-1" title="Progresso da avaliação">
+      <div class="progress" id="pOk" role="progressbar" aria-label="Aprovados"><div class="progress-bar bg-success"></div></div>
+      <div class="progress" id="pNo" role="progressbar" aria-label="Reprovados"><div class="progress-bar bg-danger"></div></div>
+      <div class="progress" id="pRv" role="progressbar" aria-label="Em revisão"><div class="progress-bar" style="background:var(--violet)"></div></div>
+    </div>
+    <span class="small fw-semibold text-body-secondary text-nowrap" id="pPct">0%</span>
+  </div>
+
+  <!-- filtros -->
+  <div class="filtros border-top">
+    <div class="container-xxl py-2">
+      <div class="d-flex align-items-center gap-2 d-lg-none">
+        <button class="btn btn-light border btn-sm fw-semibold" data-bs-toggle="collapse" data-bs-target="#caixaFiltros" aria-expanded="false" aria-controls="caixaFiltros">
+          <i class="bi bi-funnel"></i> Filtros <span class="badge rounded-pill text-bg-primary d-none" id="fCount">0</span>
+        </button>
+        <span class="small text-body-secondary" id="fResumo"></span>
+      </div>
+
+      <div class="collapse d-lg-block" id="caixaFiltros">
+        <div class="d-flex flex-wrap align-items-center gap-2 pt-2 pt-lg-0">
+          <div class="seg" role="group" aria-label="Resultado" id="fRes">
+            <span class="seg-rot">Match</span>
+            <input type="radio" class="btn-check" name="res" id="r0" value="" checked><label for="r0">Todos <span class="badge" data-r="all"></span></label>
+            <input type="radio" class="btn-check" name="res" id="r1" value="com"><label for="r1"><i class="bi bi-link-45deg text-success"></i> Com match <span class="badge" data-r="com"></span></label>
+            <input type="radio" class="btn-check" name="res" id="r2" value="sem"><label for="r2"><i class="bi bi-slash-circle text-danger"></i> Sem match <span class="badge" data-r="sem"></span></label>
+          </div>
+
+          <div class="seg" role="group" aria-label="Status" id="fStatus">
+            <span class="seg-rot">Status</span>
+            <input type="radio" class="btn-check" name="st" id="s0" value="all"><label for="s0">Todos <span class="badge" data-n="all"></span></label>
+            <input type="radio" class="btn-check" name="st" id="s1" value="pend" checked><label for="s1">Pendentes <span class="badge" data-n="pend"></span></label>
+            <input type="radio" class="btn-check" name="st" id="s2" value="ok"><label for="s2">Aprovados <span class="badge" data-n="ok"></span></label>
+            <input type="radio" class="btn-check" name="st" id="s3" value="no"><label for="s3">Reprovados <span class="badge" data-n="no"></span></label>
+            <input type="radio" class="btn-check" name="st" id="s4" value="rv"><label for="s4">Em revisão <span class="badge" data-n="rv"></span></label>
+          </div>
+
+          <div class="form-check form-switch mb-0 ms-lg-1">
+            <input class="form-check-input" type="checkbox" role="switch" id="fNew">
+            <label class="form-check-label small fw-semibold" for="fNew">Só os novos <span class="badge text-bg-light border" data-r="nv"></span></label>
+          </div>
+        </div>
+
+        <div class="row g-2 mt-0 align-items-center">
+          <div class="col-12 col-lg-4">
+            <div class="input-group input-group-sm">
+              <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+              <input class="form-control" id="fQ" type="search" placeholder="Buscar ID ou descrição 2027" aria-label="Buscar">
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg">
+            <select class="form-select form-select-sm" id="fGroup" aria-label="Grupo"><option value="">Todos os grupos</option></select>
+          </div>
+          <div class="col-6 col-md-4 col-lg">
+            <select class="form-select form-select-sm" id="fTheme" aria-label="Tema"><option value="">Todos os temas</option></select>
+          </div>
+          <div class="col-12 col-md-4 col-lg">
+            <select class="form-select form-select-sm" id="fConf" aria-label="Confiança">
+              <option value="">Qualquer confiança</option><option value="alta">Confiança alta (≥85%)</option><option value="media">Confiança média (65–84%)</option><option value="baixa">Confiança baixa (&lt;65%)</option><option value="sempar">Sem par em 2026</option>
+            </select>
+          </div>
+          <div class="col-12 col-lg-auto">
+            <button class="btn btn-link btn-sm text-decoration-none px-1" id="fClear"><i class="bi bi-x-circle"></i> Limpar filtros</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container-xxl py-4">
+ <div id="viewFocus">
+  <div id="focus"></div>
+
+  <div class="d-flex align-items-center mt-5 mb-3">
+    <div class="sec-title me-auto">Fila <span class="text-secondary fw-semibold" id="qInfo"></span></div>
+    <nav id="pager"></nav>
+  </div>
+  <div class="queue" id="queue"></div>
+ </div>
+ <div id="viewList" class="d-none">
+  <div class="d-flex align-items-center mb-2">
+    <div class="sec-title me-auto">Lista <span class="text-secondary fw-semibold" id="lInfo"></span></div>
+    <div class="small text-secondary"><i class="bi bi-check-lg"></i> aprovar · <i class="bi bi-x-lg"></i> reprovar · <i class="bi bi-flag"></i> revisar · <i class="bi bi-box-arrow-up-right"></i> abrir para trocar</div>
+  </div>
+  <div class="lhead"><div>2027</div><div></div><div></div><div>2026</div><div></div><div>Aderência</div><div class="text-end">Ações</div></div>
+  <div id="lrows"></div>
+  <div id="lsentinel" class="text-center text-secondary small py-4"></div>
+ </div>
+</main>
+
+<!-- modais -->
+<div class="modal fade" id="mBulk" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content border-0 rounded-4">
+  <div class="modal-header border-0"><h5 class="modal-title fw-bold">Aprovar em lote</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body pt-0">
+    <p class="mb-2">Aprova a sugestão dos itens <b>pendentes da lista filtrada</b> com aderência maior ou igual a:</p>
+    <div class="d-flex align-items-center gap-3"><input type="range" class="form-range" min="50" max="100" step="5" value="90" id="bulkMin"><span class="conf c-alta fs-6" id="bulkVal">90%</span></div>
+    <p class="small text-secondary mt-2 mb-0"><b id="bulkCount">0</b> itens serão aprovados. Dá para desfazer um a um depois.</p>
+  </div>
+  <div class="modal-footer border-0"><button class="btn btn-light" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-success fw-semibold" id="bulkGo">Aprovar</button></div>
+</div></div></div>
+
+<div class="modal fade" id="mPdf" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content border-0 rounded-4">
+  <div class="modal-header border-0"><h5 class="modal-title fw-bold"><i class="bi bi-file-earmark-pdf text-danger"></i> Exportar PDF com imagens</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body pt-0">
+    <label class="form-label fw-semibold small mb-1">Itens</label>
+    <select class="form-select mb-3" id="pdfWhich">
       <option value="all">Todos os produtos 2027</option>
       <option value="match">Só os que têm capa 2026</option>
       <option value="none">Só os sem correspondente</option>
       <option value="filter">Só a lista filtrada na tela</option>
     </select>
-                    <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="pdfGroup" checked><label class="form-check-label" for="pdfGroup">Agrupar por grupo de produto</label></div>
-                    <p class="small text-secondary mb-0">Na janela de impressão, escolha <b>Salvar como PDF</b> como destino. <span id="pdfCount"></span></p>
-                    <div class="mt-3 d-none" id="pdfProg">
-                        <div class="small mb-1" id="pdfProgTxt">Carregando imagens…</div>
-                        <div class="progress" style="height:8px">
-                            <div class="progress-bar bg-danger" id="pdfBar" style="width:0%"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer border-0"><button class="btn btn-light" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-danger fw-semibold" id="pdfGo"><i class="bi bi-printer"></i> Gerar PDF</button></div>
-            </div>
-        </div>
-    </div>
+    <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="pdfGroup" checked><label class="form-check-label" for="pdfGroup">Agrupar por grupo de produto</label></div>
+    <p class="small text-secondary mb-0">Na janela de impressão, escolha <b>Salvar como PDF</b> como destino. <span id="pdfCount"></span></p>
+    <div class="mt-3 d-none" id="pdfProg"><div class="small mb-1" id="pdfProgTxt">Carregando imagens…</div><div class="progress" style="height:8px"><div class="progress-bar bg-danger" id="pdfBar" style="width:0%"></div></div></div>
+  </div>
+  <div class="modal-footer border-0"><button class="btn btn-light" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-danger fw-semibold" id="pdfGo"><i class="bi bi-printer"></i> Gerar PDF</button></div>
+</div></div></div>
 
-    <div class="modal fade" id="mReset" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-0 rounded-4">
-                <div class="modal-header border-0">
-                    <h5 class="modal-title fw-bold">Voltar ao progresso do Excel?</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
-                <div class="modal-body pt-0">Tudo o que foi feito nesta tela depois de carregar o Excel de 14/12 será desfeito, voltando aos matches importados.</div>
-                <div class="modal-footer border-0"><button class="btn btn-light" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-danger fw-semibold" id="resetGo">Limpar</button></div>
-            </div>
-        </div>
-    </div>
+<div class="modal fade" id="mReset" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content border-0 rounded-4">
+  <div class="modal-header border-0"><h5 class="modal-title fw-bold">Voltar ao progresso do Excel?</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body pt-0">Tudo o que foi feito nesta tela depois de carregar o Excel de 14/12 será desfeito, voltando aos matches importados.</div>
+  <div class="modal-footer border-0"><button class="btn btn-light" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-danger fw-semibold" id="resetGo">Limpar</button></div>
+</div></div></div>
 
-    <div class="modal fade" id="mDone" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-0 rounded-4 text-center">
-                <div class="modal-body p-5">
-                    <div class="display-4 text-warning"><i class="bi bi-trophy-fill"></i></div>
-                    <h4 class="fw-bold mt-2">Todos os produtos 2027 foram avaliados!</h4>
-                    <p class="text-secondary" id="doneTxt"></p>
-                    <button class="btn btn-success btn-lg fw-semibold" id="btnExport2"><i class="bi bi-file-earmark-excel"></i> Exportar Excel</button>
-                </div>
-            </div>
-        </div>
-    </div>
+<div class="modal fade" id="mDone" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content border-0 rounded-4 text-center">
+  <div class="modal-body p-5">
+    <div class="display-4 text-warning"><i class="bi bi-trophy-fill"></i></div>
+    <h4 class="fw-bold mt-2">Todos os produtos 2027 foram avaliados!</h4>
+    <p class="text-secondary" id="doneTxt"></p>
+    <button class="btn btn-success btn-lg fw-semibold" id="btnExport2"><i class="bi bi-file-earmark-excel"></i> Exportar Excel</button>
+  </div>
+</div></div></div>
 
-    <div id="printArea"></div>
-    <div class="toast-container position-fixed bottom-0 end-0 p-3">
-        <div id="toast" class="toast border-0 text-bg-dark rounded-3" role="status">
-            <div class="toast-body d-flex align-items-center gap-2"><span id="toastMsg" class="me-auto"></span><button class="btn btn-sm btn-light py-0" id="toastUndo">Desfazer</button></div>
-        </div>
-    </div>
+<div id="printArea"></div>
+<div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="toast" class="toast border-0 text-bg-dark rounded-3" role="status"><div class="toast-body d-flex align-items-center gap-2"><span id="toastMsg" class="me-auto"></span><button class="btn btn-sm btn-light py-0" id="toastUndo">Desfazer</button></div></div></div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-    <script>window.MODO = 'lista';</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>window.MODO = 'lista';</script>
 <script src="js/dados.js"></script>
-    <script src="js/util.js"></script>
-    <script src="js/estado.js"></script>
-    <script src="js/filtros.js"></script>
-    <script src="js/tela-foco.js"></script>
-    <script src="js/tela-lista.js"></script>
-    <script src="js/acoes.js"></script>
-    <script src="js/exportar.js"></script>
-    <script src="js/app.js"></script>
+<script src="js/util.js"></script>
+<script src="js/estado.js"></script>
+<script src="js/filtros.js"></script>
+<script src="js/tela-foco.js"></script>
+<script src="js/tela-lista.js"></script>
+<script src="js/acoes.js"></script>
+<script src="js/exportar.js"></script>
+<script src="js/app.js"></script>
 </body>
-
 </html>
