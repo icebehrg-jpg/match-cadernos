@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+# arquivos temporÃ¡rios do Excel aberto
+~$*.xlsx
+
+# exportações da tela não vão para o Git
+*.pdf
+/Match_Capas_*.xlsx

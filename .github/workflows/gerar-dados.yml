@@ -1,0 +1,42 @@
+# Sempre que uma planilha (ou o index.html / o gerador) mudar, gera de novo
+# js/dados.js e lista/index.html e grava no repositório.
+name: Gerar dados das planilhas
+
+on:
+  push:
+    paths:
+      - 'planilhas/**'
+      - 'index.html'
+      - 'ferramentas/**'
+  workflow_dispatch:   # permite rodar à mão pela aba Actions
+
+permissions:
+  contents: write
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar dependências
+        run: pip install openpyxl
+
+      - name: Gerar js/dados.js e lista/index.html
+        run: python ferramentas/gerar_dados.py
+
+      - name: Gravar no repositório (se algo mudou)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add js/dados.js lista/index.html
+          if git diff --cached --quiet; then
+            echo "Nada mudou."
+          else
+            git commit -m "Atualiza dados a partir das planilhas"
+            git push
+          fi
